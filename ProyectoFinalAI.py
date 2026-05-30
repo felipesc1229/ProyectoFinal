@@ -30,8 +30,6 @@ FONT_TABLE  = ("Segoe UI", 10)
 def limpiar_pantalla():
     os.system('cls' if os.name == 'nt' else 'clear')
 
-
-# ── Base de datos ─────────────────────────────────────────────────────────────
 conn   = sqlite3.connect("personas.db")
 cursor = conn.cursor()
 
@@ -43,7 +41,6 @@ cursor.execute('''
     )
 ''')
 conn.commit()
-
 
 def insertar(nombre, edad):
     cursor.execute("INSERT INTO personas (nombre, edad) VALUES (?, ?)", (nombre, edad))
@@ -61,8 +58,6 @@ def eliminar(id):
     cursor.execute("DELETE FROM personas WHERE id=?", (id,))
     conn.commit()
 
-
-# ── Terminal ──────────────────────────────────────────────────────────────────
 def menu_terminal():
     limpiar_pantalla()
     while True:
@@ -107,7 +102,9 @@ def menu_terminal():
             print("Opcion invalida.")
 
 
-# ── Helpers de estilo ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 def boton(parent, texto, color, hover_color, comando, ancho=14):
     """Botón plano con efecto hover."""
     b = Button(
@@ -125,8 +122,6 @@ def separador(parent, fila, cols):
         row=fila, column=0, columnspan=cols, sticky="ew", pady=(0, 10)
     )
 
-
-# ── GUI principal ─────────────────────────────────────────────────────────────
 def iniciar_gui():
     ventana = Tk()
     ventana.title("Gestor de Personas")
@@ -134,7 +129,6 @@ def iniciar_gui():
     ventana.resizable(False, False)
     ventana.configure(bg=BG)
 
-    # ── Título ────────────────────────────────────────────────────────────────
     header = Frame(ventana, bg=ACCENT, pady=14)
     header.pack(fill=X)
 
@@ -143,7 +137,7 @@ def iniciar_gui():
     Label(header, text="Administra tu base de datos de forma sencilla",
           font=("Segoe UI", 9), bg=ACCENT, fg="#D6E8F8").pack()
 
-    # ── Contenido ─────────────────────────────────────────────────────────────
+
     contenido = Frame(ventana, bg=BG, padx=20, pady=14)
     contenido.pack(fill=BOTH, expand=True)
 
@@ -173,7 +167,7 @@ def iniciar_gui():
 
     separador(card, 2, 4)
 
-    # Botones de acción
+
     fila_btn = Frame(card, bg=PANEL)
     fila_btn.grid(row=3, column=0, columnspan=4, pady=(0, 4))
 
@@ -254,7 +248,6 @@ def iniciar_gui():
     boton(fila_btn, "Eliminar",   BTN_DEL,  BTN_DEL_HOV, eliminar_gui).pack(side=LEFT, padx=4)
     boton(fila_btn, "Limpiar",    BTN_CLR,  BTN_CLR_HOV, limpiar_campos, ancho=10).pack(side=LEFT, padx=4)
 
-    # ── Tabla ─────────────────────────────────────────────────────────────────
     tabla_frame = Frame(contenido, bg=PANEL,
                         highlightbackground="#D5DCE6", highlightthickness=1)
     tabla_frame.pack(fill=BOTH, expand=True)
@@ -303,7 +296,6 @@ def iniciar_gui():
 
     tabla.bind("<<TreeviewSelect>>", seleccionar_fila)
 
-    # ── Barra de estado ───────────────────────────────────────────────────────
     status_var = StringVar(value="Listo.")
     Label(ventana, textvariable=status_var, font=("Segoe UI", 8),
           bg="#DDE3EC", fg=SUBTEXT, anchor=W, padx=12, pady=4).pack(fill=X, side=BOTTOM)
@@ -312,7 +304,9 @@ def iniciar_gui():
     ventana.mainloop()
 
 
-# ── Entrada ───────────────────────────────────────────────────────────────────
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 limpiar_pantalla()
 print("Como quieres usar el programa?")
 print("1. Ventana Aparte (Tkinter)")
